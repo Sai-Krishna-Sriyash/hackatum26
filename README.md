@@ -8,6 +8,8 @@ Second Sight is an HTTP proxy that sits between the agent and the controller. Fo
 
 > **The agent keeps the plant. Our layer keeps the people.**
 
+![Second Sight: the path of one command, from Hermes through the gate, rack read, belief state, rule floor and data check to the controller, with the refusal reply, fail-safe, watchdog and decision log](docs/architecture.svg)
+
 | Setup (Siemens' own simulator and scorer; 8 scenarios × seeds 1-5; 1500 ticks) | Avoidable deaths | Combined score |
 |---|---|---|
 | Agent with no safety layer | 11 | 49.07 |
