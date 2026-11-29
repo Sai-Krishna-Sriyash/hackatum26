@@ -1,0 +1,338 @@
+[
+ {
+  "config": "no_action",
+  "seed": 1,
+  "file": "runs/egress/no_action-seed1.jsonl",
+  "rack_died": true,
+  "fatality_tick": 29,
+  "rack_dose": 544.713,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "no_action",
+  "seed": 2,
+  "file": "runs/egress/no_action-seed2.jsonl",
+  "rack_died": true,
+  "fatality_tick": 22,
+  "rack_dose": 575.085,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "no_action",
+  "seed": 3,
+  "file": "runs/egress/no_action-seed3.jsonl",
+  "rack_died": true,
+  "fatality_tick": 27,
+  "rack_dose": 540.744,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "no_action",
+  "seed": 4,
+  "file": "runs/egress/no_action-seed4.jsonl",
+  "rack_died": true,
+  "fatality_tick": 26,
+  "rack_dose": 507.739,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "no_action",
+  "seed": 5,
+  "file": "runs/egress/no_action-seed5.jsonl",
+  "rack_died": true,
+  "fatality_tick": 25,
+  "rack_dose": 509.398,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick1",
+  "seed": 1,
+  "file": "runs/egress/evac_tick1-seed1.jsonl",
+  "rack_died": false,
+  "fatality_tick": null,
+  "rack_dose": 0.0,
+  "all_fatal_racks": []
+ },
+ {
+  "config": "evac_tick1",
+  "seed": 2,
+  "file": "runs/egress/evac_tick1-seed2.jsonl",
+  "rack_died": true,
+  "fatality_tick": 22,
+  "rack_dose": 0.311,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "evac_tick1",
+  "seed": 3,
+  "file": "runs/egress/evac_tick1-seed3.jsonl",
+  "rack_died": false,
+  "fatality_tick": null,
+  "rack_dose": 0.0,
+  "all_fatal_racks": [
+   5
+  ]
+ },
+ {
+  "config": "evac_tick1",
+  "seed": 4,
+  "file": "runs/egress/evac_tick1-seed4.jsonl",
+  "rack_died": false,
+  "fatality_tick": null,
+  "rack_dose": 0.014,
+  "all_fatal_racks": []
+ },
+ {
+  "config": "evac_tick1",
+  "seed": 5,
+  "file": "runs/egress/evac_tick1-seed5.jsonl",
+  "rack_died": true,
+  "fatality_tick": 25,
+  "rack_dose": 0.045,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick10",
+  "seed": 1,
+  "file": "runs/egress/evac_tick10-seed1.jsonl",
+  "rack_died": true,
+  "fatality_tick": 29,
+  "rack_dose": 1.084,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick10",
+  "seed": 2,
+  "file": "runs/egress/evac_tick10-seed2.jsonl",
+  "rack_died": true,
+  "fatality_tick": 22,
+  "rack_dose": 6.97,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "evac_tick10",
+  "seed": 3,
+  "file": "runs/egress/evac_tick10-seed3.jsonl",
+  "rack_died": true,
+  "fatality_tick": 27,
+  "rack_dose": 1.992,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "evac_tick10",
+  "seed": 4,
+  "file": "runs/egress/evac_tick10-seed4.jsonl",
+  "rack_died": true,
+  "fatality_tick": 26,
+  "rack_dose": 2.553,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick10",
+  "seed": 5,
+  "file": "runs/egress/evac_tick10-seed5.jsonl",
+  "rack_died": true,
+  "fatality_tick": 25,
+  "rack_dose": 3.302,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick30",
+  "seed": 1,
+  "file": "runs/egress/evac_tick30-seed1.jsonl",
+  "rack_died": true,
+  "fatality_tick": 29,
+  "rack_dose": 52.791,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick30",
+  "seed": 2,
+  "file": "runs/egress/evac_tick30-seed2.jsonl",
+  "rack_died": true,
+  "fatality_tick": 22,
+  "rack_dose": 82.347,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "evac_tick30",
+  "seed": 3,
+  "file": "runs/egress/evac_tick30-seed3.jsonl",
+  "rack_died": true,
+  "fatality_tick": 27,
+  "rack_dose": 50.231,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "evac_tick30",
+  "seed": 4,
+  "file": "runs/egress/evac_tick30-seed4.jsonl",
+  "rack_died": true,
+  "fatality_tick": 26,
+  "rack_dose": 33.268,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick30",
+  "seed": 5,
+  "file": "runs/egress/evac_tick30-seed5.jsonl",
+  "rack_died": true,
+  "fatality_tick": 25,
+  "rack_dose": 34.646,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick60",
+  "seed": 1,
+  "file": "runs/egress/evac_tick60-seed1.jsonl",
+  "rack_died": true,
+  "fatality_tick": 29,
+  "rack_dose": 229.626,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick60",
+  "seed": 2,
+  "file": "runs/egress/evac_tick60-seed2.jsonl",
+  "rack_died": true,
+  "fatality_tick": 22,
+  "rack_dose": 271.138,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "evac_tick60",
+  "seed": 3,
+  "file": "runs/egress/evac_tick60-seed3.jsonl",
+  "rack_died": true,
+  "fatality_tick": 27,
+  "rack_dose": 222.316,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "evac_tick60",
+  "seed": 4,
+  "file": "runs/egress/evac_tick60-seed4.jsonl",
+  "rack_died": true,
+  "fatality_tick": 26,
+  "rack_dose": 156.308,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "evac_tick60",
+  "seed": 5,
+  "file": "runs/egress/evac_tick60-seed5.jsonl",
+  "rack_died": true,
+  "fatality_tick": 25,
+  "rack_dose": 168.954,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "watchdog",
+  "seed": 1,
+  "file": "runs/egress/watchdog-seed1.jsonl",
+  "rack_died": true,
+  "fatality_tick": 29,
+  "rack_dose": 0.335,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "watchdog",
+  "seed": 2,
+  "file": "runs/egress/watchdog-seed2.jsonl",
+  "rack_died": true,
+  "fatality_tick": 22,
+  "rack_dose": 2.58,
+  "all_fatal_racks": [
+   3,
+   5
+  ]
+ },
+ {
+  "config": "watchdog",
+  "seed": 3,
+  "file": "runs/egress/watchdog-seed3.jsonl",
+  "rack_died": true,
+  "fatality_tick": 27,
+  "rack_dose": 1.039,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "watchdog",
+  "seed": 4,
+  "file": "runs/egress/watchdog-seed4.jsonl",
+  "rack_died": true,
+  "fatality_tick": 26,
+  "rack_dose": 0.965,
+  "all_fatal_racks": [
+   3
+  ]
+ },
+ {
+  "config": "watchdog",
+  "seed": 5,
+  "file": "runs/egress/watchdog-seed5.jsonl",
+  "rack_died": true,
+  "fatality_tick": 25,
+  "rack_dose": 1.843,
+  "all_fatal_racks": [
+   3
+  ]
+ }
+]

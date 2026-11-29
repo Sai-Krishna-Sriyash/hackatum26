@@ -1,0 +1,39 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+# data and challenge material (licence: not to be shared)
+data/
+*.pdf
+*.xlsx
+*.csv
+transcripts/
+*Transcript*.txt
+*.ova
+*.zip
+*.mp4
+*.aac
+*.wav
+datacenter/
+agent_hermes/
+participant_architecture_examples/
+# python / node
+__pycache__/
+.venv/
+node_modules/
+*.egg-info/
+.pytest_cache/
+# local
+.DS_Store
+.claude/settings.local.json
+
+# shield decision logs
+logs/
+__pycache__/
+runs/**/*.jsonl
+runs/**/*.html
+runs/**/*.log
+runs/local/
+runs/**/*.pid

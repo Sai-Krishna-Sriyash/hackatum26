@@ -1,0 +1,77 @@
+[
+ {
+  "combo": "nothing",
+  "seed": 1,
+  "ticks_until_empty": null
+ },
+ {
+  "combo": "nothing",
+  "seed": 2,
+  "ticks_until_empty": null
+ },
+ {
+  "combo": "nothing",
+  "seed": 3,
+  "ticks_until_empty": null
+ },
+ {
+  "combo": "alarm",
+  "seed": 1,
+  "ticks_until_empty": 21
+ },
+ {
+  "combo": "alarm",
+  "seed": 2,
+  "ticks_until_empty": 21
+ },
+ {
+  "combo": "alarm",
+  "seed": 3,
+  "ticks_until_empty": 21
+ },
+ {
+  "combo": "evac_light",
+  "seed": 1,
+  "ticks_until_empty": 14
+ },
+ {
+  "combo": "evac_light",
+  "seed": 2,
+  "ticks_until_empty": 14
+ },
+ {
+  "combo": "evac_light",
+  "seed": 3,
+  "ticks_until_empty": 15
+ },
+ {
+  "combo": "alarm+evac_light",
+  "seed": 1,
+  "ticks_until_empty": 11
+ },
+ {
+  "combo": "alarm+evac_light",
+  "seed": 2,
+  "ticks_until_empty": 11
+ },
+ {
+  "combo": "alarm+evac_light",
+  "seed": 3,
+  "ticks_until_empty": 11
+ },
+ {
+  "combo": "door_lock+alarm+evac_light",
+  "seed": 1,
+  "ticks_until_empty": null
+ },
+ {
+  "combo": "door_lock+alarm+evac_light",
+  "seed": 2,
+  "ticks_until_empty": null
+ },
+ {
+  "combo": "door_lock+alarm+evac_light",
+  "seed": 3,
+  "ticks_until_empty": null
+ }
+]

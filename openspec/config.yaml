@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  hackaTUM 2026, 27-29 Nov, Munich. 36-hour build, 4 people. Submission and pitch Sunday morning.
+  Challenge material from sponsors (slides, simulator, data, transcripts) must never be committed: sponsor licences forbid sharing.
+  Plain, short sentences. Prefer the smallest design that demos well; every claim must be checkable.
+
+rules:
+  proposal:
+    - State what is out of scope.
+    - Name the demo moment (the 20 seconds the jury remembers).
+  tasks:
+    - Each task has an owner and is at most 3 hours.
+    - List the kill criteria with a deadline; a pivot is allowed only when one fails.

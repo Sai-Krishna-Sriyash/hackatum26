@@ -1,0 +1,15 @@
+{
+  "name": "second-sight-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "Dev tooling only: the dashboard itself is static files with no build step.",
+  "scripts": {
+    "tokens": "node build-tokens.mjs",
+    "demo": "node fixtures/make-demo.mjs",
+    "test": "node test/dashboard.test.mjs",
+    "screenshots": "node test/dashboard.test.mjs --screenshots"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

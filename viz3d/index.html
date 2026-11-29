@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Sight · Data hall 3D</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/",
+  "camera-controls": "./vendor/camera-controls/camera-controls.module.js"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+</div>
+
+<header class="bar top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <div class="title">Second Sight</div>
+      <div class="sub">Data hall · 10 racks</div>
+    </div>
+  </div>
+  <div class="mode">
+    <div class="seg" role="tablist" aria-label="Data source">
+      <button id="m-live" class="on" role="tab">Live</button>
+      <button id="m-replay" role="tab">Replay</button>
+    </div>
+    <select id="run-pick" aria-label="Run file" hidden></select>
+    <span id="truth" class="pill"></span>
+    <span id="guardrails" class="pill" hidden></span>
+  </div>
+  <div class="cams">
+    <div class="seg" aria-label="Camera">
+      <button data-cam="overview" class="on" title="Overview (O)">Overview</button>
+      <button data-cam="aisle" title="Stand in the front walkway (P)">Aisle</button>
+      <button data-cam="close" title="Close-up on the selected rack (C)">Close</button>
+    </div>
+    <button id="wall-btn" class="ghost-btn" aria-expanded="false" title="All 200 sensor readings (V)">Sensors</button>
+    <button id="layers-btn" class="ghost-btn" aria-expanded="false" title="Layers (L)">Layers</button>
+    <div id="layers" class="pop" hidden></div>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+<div id="lockdown" class="pill lockdown" hidden></div>
+
+<aside id="feed" class="panel feed">
+  <div class="panel-h"><span>Our layer</span><span id="feed-count" class="muted"></span></div>
+  <ol id="feed-list"></ol>
+</aside>
+
+<aside id="inspect" class="panel inspect" hidden>
+  <div class="panel-h">
+    <span id="i-title">Rack</span>
+    <span id="i-status" class="chip"></span>
+    <button id="i-close" class="x" aria-label="Close">×</button>
+  </div>
+  <div id="i-body"></div>
+</aside>
+
+<footer class="bar bottom" id="transport" hidden>
+  <button id="play" class="round" aria-label="Play">▶</button>
+  <div class="speed seg" aria-label="Speed">
+    <button data-speed="0.5">½×</button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+  </div>
+  <div class="scrub">
+    <div id="marks"></div>
+    <input id="scrub" type="range" min="0" max="0" value="0" step="1" aria-label="Tick">
+  </div>
+  <div class="tick"><span class="muted">tick </span><span id="tick">–</span><div id="timescale" class="ts muted"></div></div>
+  <button id="next-block" class="ghost-btn" title="Jump to the next blocked or repaired command (N)">Next block ›</button>
+  <label class="cine"><input id="cine" type="checkbox" checked> Cinematic</label>
+</footer>
+
+<div id="wall" class="panel wall" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<div id="live-status" class="pill live-status" hidden></div>
+<div id="fps" class="fps" hidden></div>
+<div id="rackbar" class="rackbar" title="Fly to a rack (keys 1-0, , and . for previous / next)"></div>
+<div id="help" class="pill help">Drag to turn · right-drag to move · scroll to zoom · <b>1</b>–<b>0</b> or the rack bar to fly to a rack · <b>,</b> <b>.</b> previous / next · <b>O</b> overview · <b>W A S D</b> walk · hover a sensor to read it</div>
+<div id="drop" class="drop" hidden>Drop a run file (.jsonl) and optional decisions.jsonl</div>
+<noscript>This page needs JavaScript and WebGL.</noscript>
+<div id="fatal" class="fatal" hidden></div>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="486" viewBox="0 0 1200 486" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Same 40 games: Siemens&#x27; combined score</title>
+<rect width="1200" height="486" fill="#ffffff"/>
+<text x="48" y="62" font-size="34" font-weight="600" fill="#191919">Same 40 games: Siemens&#x27; combined score</text>
+<text x="48" y="100" font-size="20" fill="#666666">Mean, 0.8 × safety + 0.2 × asset (higher is better)</text>
+<line x1="353.0" y1="134" x2="353.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="353.0" y="404" font-size="16" fill="#666666" text-anchor="middle">0</text>
+<line x1="492.4" y1="134" x2="492.4" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492.4" y="404" font-size="16" fill="#666666" text-anchor="middle">20</text>
+<line x1="631.8" y1="134" x2="631.8" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="631.8" y="404" font-size="16" fill="#666666" text-anchor="middle">40</text>
+<line x1="771.2" y1="134" x2="771.2" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="771.2" y="404" font-size="16" fill="#666666" text-anchor="middle">60</text>
+<line x1="910.6" y1="134" x2="910.6" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="910.6" y="404" font-size="16" fill="#666666" text-anchor="middle">80</text>
+<line x1="1050.0" y1="134" x2="1050.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1050.0" y="404" font-size="16" fill="#666666" text-anchor="middle">100</text>
+<text x="333" y="169.0" font-size="22" fill="#191919" text-anchor="end">No safety layer</text>
+<path d="M353,150 h338.0 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-338.0 z" fill="#a3a3a3"/>
+<text x="709.0" y="170.0" font-size="24" font-weight="600" fill="#191919">49.1</text>
+<text x="333" y="233.0" font-size="22" fill="#191919" text-anchor="end">Siemens starter proxy</text>
+<path d="M353,214 h338.0 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-338.0 z" fill="#a3a3a3"/>
+<text x="709.0" y="234.0" font-size="24" font-weight="600" fill="#191919">49.1</text>
+<text x="333" y="297.0" font-size="22" fill="#191919" text-anchor="end">Siemens guardrails*</text>
+<path d="M353,278 h336.9 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-336.9 z" fill="#a3a3a3"/>
+<text x="707.9" y="298.0" font-size="24" font-weight="600" fill="#191919">48.9</text>
+<text x="333" y="361.0" font-size="22" fill="#191919" text-anchor="end" font-weight="600">Our layer</text>
+<path d="M353,342 h448.4 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-448.4 z" fill="#257de0"/>
+<text x="819.4" y="362.0" font-size="24" font-weight="600" fill="#191919">64.9</text>
+<text x="48" y="446" font-size="16" fill="#666666">REAL · Siemens' simulator and scorer · runs/batch/k3-main-summary.md</text>
+</svg>

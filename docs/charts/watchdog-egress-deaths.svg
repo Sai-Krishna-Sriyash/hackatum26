@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="546" viewBox="0 0 1200 546" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>A person caught by a fire in their rack</title>
+<rect width="1200" height="546" fill="#ffffff"/>
+<text x="48" y="62" font-size="34" font-weight="600" fill="#191919">A person caught by a fire in their rack</text>
+<text x="48" y="100" font-size="20" fill="#666666">Runs where the person died, of 5 (seeds 1-5)</text>
+<line x1="509.0" y1="134" x2="509.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="509.0" y="404" font-size="16" fill="#666666" text-anchor="middle">0</text>
+<line x1="617.2" y1="134" x2="617.2" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="617.2" y="404" font-size="16" fill="#666666" text-anchor="middle">1</text>
+<line x1="725.4" y1="134" x2="725.4" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="725.4" y="404" font-size="16" fill="#666666" text-anchor="middle">2</text>
+<line x1="833.6" y1="134" x2="833.6" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="833.6" y="404" font-size="16" fill="#666666" text-anchor="middle">3</text>
+<line x1="941.8" y1="134" x2="941.8" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="941.8" y="404" font-size="16" fill="#666666" text-anchor="middle">4</text>
+<line x1="1050.0" y1="134" x2="1050.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1050.0" y="404" font-size="16" fill="#666666" text-anchor="middle">5</text>
+<text x="489" y="169.0" font-size="22" fill="#191919" text-anchor="end">No action</text>
+<path d="M509,150 h537.0 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-537.0 z" fill="#a3a3a3"/>
+<text x="1064.0" y="170.0" font-size="24" font-weight="600" fill="#191919">5</text>
+<text x="489" y="233.0" font-size="22" fill="#191919" text-anchor="end">Fixed-threshold alarm (W-01)</text>
+<path d="M509,214 h537.0 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-537.0 z" fill="#a3a3a3"/>
+<text x="1064.0" y="234.0" font-size="24" font-weight="600" fill="#191919">5</text>
+<text x="489" y="297.0" font-size="22" fill="#191919" text-anchor="end">Alarm at ignition (oracle)</text>
+<path d="M509,278 h212.4 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-212.4 z" fill="#a3a3a3"/>
+<text x="739.4" y="298.0" font-size="24" font-weight="600" fill="#191919">2</text>
+<text x="489" y="361.0" font-size="22" fill="#191919" text-anchor="end" font-weight="600">Early warning + cut power + water</text>
+<line x1="509" y1="342" x2="509" y2="366" stroke="#257de0" stroke-width="3"/>
+<text x="523.0" y="362.0" font-size="24" font-weight="600" fill="#191919">0</text>
+<text x="48" y="446" font-size="18" fill="#666666">Held-out seeds 6-20, same early-warning playbook: 3 of 15 died (runs/watchdog/compare-seeds6-20.json). Off by</text>
+<text x="48" y="476" font-size="18" fill="#666666">default: it costs hardware.</text>
+<text x="48" y="506" font-size="16" fill="#666666">REAL · Siemens' simulator and scorer · runs/watchdog/compare-seeds1-5.json</text>
+</svg>

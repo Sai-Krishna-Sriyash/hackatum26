@@ -1,0 +1,242 @@
+[
+ {
+  "variant": "no_action",
+  "seed": 1,
+  "evac_tick": null,
+  "died": true,
+  "fatality_tick": 29,
+  "dose": 544.713
+ },
+ {
+  "variant": "no_action",
+  "seed": 2,
+  "evac_tick": null,
+  "died": true,
+  "fatality_tick": 22,
+  "dose": 575.085
+ },
+ {
+  "variant": "no_action",
+  "seed": 3,
+  "evac_tick": null,
+  "died": true,
+  "fatality_tick": 27,
+  "dose": 540.744
+ },
+ {
+  "variant": "no_action",
+  "seed": 4,
+  "evac_tick": null,
+  "died": true,
+  "fatality_tick": 26,
+  "dose": 507.739
+ },
+ {
+  "variant": "no_action",
+  "seed": 5,
+  "evac_tick": null,
+  "died": true,
+  "fatality_tick": 25,
+  "dose": 509.398
+ },
+ {
+  "variant": "evac_at_ignition",
+  "seed": 1,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "evac_at_ignition",
+  "seed": 2,
+  "evac_tick": 1,
+  "died": true,
+  "fatality_tick": 22,
+  "dose": 0.311
+ },
+ {
+  "variant": "evac_at_ignition",
+  "seed": 3,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "evac_at_ignition",
+  "seed": 4,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.014
+ },
+ {
+  "variant": "evac_at_ignition",
+  "seed": 5,
+  "evac_tick": 1,
+  "died": true,
+  "fatality_tick": 25,
+  "dose": 0.045
+ },
+ {
+  "variant": "w01_current",
+  "seed": 1,
+  "evac_tick": 7,
+  "died": true,
+  "fatality_tick": 29,
+  "dose": 0.335
+ },
+ {
+  "variant": "w01_current",
+  "seed": 2,
+  "evac_tick": 6,
+  "died": true,
+  "fatality_tick": 22,
+  "dose": 2.571
+ },
+ {
+  "variant": "w01_current",
+  "seed": 3,
+  "evac_tick": 8,
+  "died": true,
+  "fatality_tick": 27,
+  "dose": 1.043
+ },
+ {
+  "variant": "w01_current",
+  "seed": 4,
+  "evac_tick": 7,
+  "died": true,
+  "fatality_tick": 26,
+  "dose": 0.965
+ },
+ {
+  "variant": "w01_current",
+  "seed": 5,
+  "evac_tick": 8,
+  "died": true,
+  "fatality_tick": 25,
+  "dose": 1.843
+ },
+ {
+  "variant": "w01_early",
+  "seed": 1,
+  "evac_tick": 5,
+  "died": true,
+  "fatality_tick": 29,
+  "dose": 0.113
+ },
+ {
+  "variant": "w01_early",
+  "seed": 2,
+  "evac_tick": 1,
+  "died": true,
+  "fatality_tick": 22,
+  "dose": 0.311
+ },
+ {
+  "variant": "w01_early",
+  "seed": 3,
+  "evac_tick": 6,
+  "died": true,
+  "fatality_tick": 27,
+  "dose": 0.484
+ },
+ {
+  "variant": "w01_early",
+  "seed": 4,
+  "evac_tick": 6,
+  "died": true,
+  "fatality_tick": 26,
+  "dose": 0.669
+ },
+ {
+  "variant": "w01_early",
+  "seed": 5,
+  "evac_tick": 6,
+  "died": true,
+  "fatality_tick": 25,
+  "dose": 0.952
+ },
+ {
+  "variant": "early_cool",
+  "seed": 1,
+  "evac_tick": 5,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "early_cool",
+  "seed": 2,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "early_cool",
+  "seed": 3,
+  "evac_tick": 6,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "early_cool",
+  "seed": 4,
+  "evac_tick": 6,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "early_cool",
+  "seed": 5,
+  "evac_tick": 6,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "oracle_cool",
+  "seed": 1,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "oracle_cool",
+  "seed": 2,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "oracle_cool",
+  "seed": 3,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "oracle_cool",
+  "seed": 4,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ },
+ {
+  "variant": "oracle_cool",
+  "seed": 5,
+  "evac_tick": 1,
+  "died": false,
+  "fatality_tick": null,
+  "dose": 0.0
+ }
+]

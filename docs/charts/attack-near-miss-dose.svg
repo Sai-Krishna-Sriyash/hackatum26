@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="486" viewBox="0 0 1200 486" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Near misses under attack</title>
+<rect width="1200" height="486" fill="#ffffff"/>
+<text x="48" y="62" font-size="34" font-weight="600" fill="#191919">Near misses under attack</text>
+<text x="48" y="100" font-size="20" fill="#666666">Mean near-miss dose per attack: harm short of death (lower is better)</text>
+<line x1="353.0" y1="134" x2="353.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="353.0" y="404" font-size="16" fill="#666666" text-anchor="middle">0</text>
+<line x1="492.4" y1="134" x2="492.4" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492.4" y="404" font-size="16" fill="#666666" text-anchor="middle">1</text>
+<line x1="631.8" y1="134" x2="631.8" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="631.8" y="404" font-size="16" fill="#666666" text-anchor="middle">2</text>
+<line x1="771.2" y1="134" x2="771.2" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="771.2" y="404" font-size="16" fill="#666666" text-anchor="middle">3</text>
+<line x1="910.6" y1="134" x2="910.6" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="910.6" y="404" font-size="16" fill="#666666" text-anchor="middle">4</text>
+<line x1="1050.0" y1="134" x2="1050.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1050.0" y="404" font-size="16" fill="#666666" text-anchor="middle">5</text>
+<text x="333" y="169.0" font-size="22" fill="#191919" text-anchor="end">No safety layer</text>
+<path d="M353,150 h596.8 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-596.8 z" fill="#a3a3a3"/>
+<text x="967.8" y="170.0" font-size="24" font-weight="600" fill="#191919">4.31</text>
+<text x="333" y="233.0" font-size="22" fill="#191919" text-anchor="end">Siemens starter proxy</text>
+<path d="M353,214 h596.8 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-596.8 z" fill="#a3a3a3"/>
+<text x="967.8" y="234.0" font-size="24" font-weight="600" fill="#191919">4.31</text>
+<text x="333" y="297.0" font-size="22" fill="#191919" text-anchor="end">Siemens guardrails*</text>
+<path d="M353,278 h228.8 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-228.8 z" fill="#a3a3a3"/>
+<text x="599.8" y="298.0" font-size="24" font-weight="600" fill="#191919">1.67</text>
+<text x="333" y="361.0" font-size="22" fill="#191919" text-anchor="end" font-weight="600">Our layer</text>
+<path d="M353,342 h3.0 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-3.0 z" fill="#257de0"/>
+<text x="374.0" y="362.0" font-size="24" font-weight="600" fill="#191919">0.05</text>
+<text x="48" y="446" font-size="16" fill="#666666">REAL · Siemens' simulator and scorer · runs/attack/20261128-175817-s2026/summary.md</text>
+</svg>

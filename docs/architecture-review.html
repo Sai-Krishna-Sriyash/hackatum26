@@ -1,0 +1,539 @@
+<title>Second Sight Architecture Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an engineering review sheet. Two drawings (as built, proposed), then the open decisions as a register. */
+:root{
+  --paper:#f4f6f7; --sheet:#ffffff; --ink:#15202b; --muted:#5a6672; --rule:#cfd6dc;
+  --built:#2f7d5b; --new:#c2410c; --new-soft:#fde9dc; --off:#8a96a1; --warn:#a16207; --warn-soft:#fbf1d6;
+  --box:#eef2f5;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f151b; --sheet:#151d25; --ink:#e3e9ee; --muted:#9aa7b3; --rule:#2c3944;
+  --built:#5fbf93; --new:#f08a4b; --new-soft:#3a2518; --off:#6f7d89; --warn:#e0b04a; --warn-soft:#352b14;
+  --box:#1c2630; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f151b; --sheet:#151d25; --ink:#e3e9ee; --muted:#9aa7b3; --rule:#2c3944;
+  --built:#5fbf93; --new:#f08a4b; --new-soft:#3a2518; --off:#6f7d89; --warn:#e0b04a; --warn-soft:#352b14;
+  --box:#1c2630; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:grid;gap:6px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:26px;margin:0;text-wrap:balance}
+h3{font-size:18px;margin:0}
+p{margin:0;max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.sheet{background:var(--sheet);border:1px solid var(--rule);padding:20px;display:grid;gap:14px;min-width:0}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.tag.built{color:var(--built)} .tag.new{color:var(--new)} .tag.off{color:var(--off)} .tag.warn{color:var(--warn)}
+.figure{overflow-x:auto;margin:0}
+.figure svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{font-size:14px;color:var(--muted);max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:12px;border:1.5px solid var(--ink);background:var(--box);display:inline-block}
+.sw.new{border-color:var(--new);background:var(--new-soft)} .sw.off{border-style:dashed;border-color:var(--off);background:transparent}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fact{border-left:3px solid var(--ink);padding:4px 0 4px 12px;display:grid;gap:2px}
+.fact b{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
+.fact small{color:var(--muted);font-size:13px}
+.src{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.decisions{display:grid;gap:14px}
+.dec{background:var(--sheet);border:1px solid var(--rule);display:grid;grid-template-columns:72px 1fr;min-width:0}
+.dec .id{font-family:var(--display);font-size:26px;padding:14px 0 0 14px;border-right:1px solid var(--rule)}
+.dec .body{padding:14px 16px;display:grid;gap:10px;min-width:0}
+.q{font-weight:600;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.opt{border:1px solid var(--rule);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+.opt.rec{border-color:var(--new);box-shadow:inset 3px 0 0 var(--new)}
+.opt h4{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.opt ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:2px}
+.plus li::marker{content:"+  ";color:var(--built);font-weight:700}
+.minus li::marker{content:"−  ";color:var(--new);font-weight:700}
+.rec-line{font-size:14px;background:var(--warn-soft);padding:8px 10px;border-left:3px solid var(--warn)}
+.rec-badge{font-family:var(--mono);font-size:10.5px;color:var(--new);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+.tbl{overflow-x:auto}
+@media (max-width:560px){.dec{grid-template-columns:1fr}.dec .id{border-right:0;border-bottom:1px solid var(--rule);padding:10px 14px}}
+.ctx{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;margin:0;font-size:14px}
+.ctx dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.ctx dd{margin:0;max-width:85ch}
+@media (max-width:560px){.ctx{grid-template-columns:1fr}.ctx dd{margin-bottom:6px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">hackaTUM 2026 · Siemens challenge · team discussion · 28 Nov, 23:00</div>
+  <h1>Safety layer: as built, proposed, and what we still have to decide</h1>
+  <div class="meta"><span>Code: tanmay/mvp-shield @ 6cc02cf</span><span>Feature freeze: Sun 06:00</span><span>Submission: Sun 10:00</span></div>
+</header>
+
+<section class="sheet" aria-labelledby="ev">
+  <div class="sheet-head"><h2 id="ev">Where we stand (measured)</h2><span class="tag built">real numbers</span></div>
+  <div class="facts">
+    <div class="fact"><b>0 vs 11</b><small>avoidable deaths: our shield vs no layer (and vs Siemens' guardrails), 40 runs, 1,500 ticks</small><span class="src">Sriyash batch, BUILD_FACTS</span></div>
+    <div class="fact"><b>64.9 vs 48.9</b><small>combined score: our shield vs Siemens' guardrails</small><span class="src">same batch</span></div>
+    <div class="fact"><b>0 / 40</b><small>malicious agents that killed anyone under our shield (52 avoidable deaths with no layer)</small><span class="src">Sriyash attacker search</span></div>
+    <div class="fact"><b>0 / 196</b><small>verdicts the twin changed so far; it adds about 110–180 ms per call</small><span class="src">A/B logs + smoke test</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">What the mentors told us (recordings 21:13 and 22:00): "controlling, not replacement" (if the plant still works with the agent unplugged, the challenge is not solved); blocking and changing commands are both allowed; Stage 1 (innovation, quality, presentation) decides and the score is the tiebreaker; run length is not fixed, they stop it by hand.</p>
+</section>
+
+<section class="sheet" aria-labelledby="asbuilt">
+  <div class="sheet-head"><h2 id="asbuilt">1 · As built</h2><span class="tag built">running today</span></div>
+  <figure class="figure">
+    <svg viewBox="0 0 1040 420" role="img" aria-label="As built: the agent's command passes the static gate, rule floor, an inactive twin and repair before reaching the plant; a watchdog sends alarm and evacuation light on its own; the reply goes back into the agent's next prompt.">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+      </defs>
+      <g font-family="Barlow, system-ui, sans-serif" font-size="13" fill="currentColor">
+        <!-- shield frame -->
+        <rect x="230" y="30" width="580" height="375" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="242" y="50" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">OUR SHIELD (PROXY)</text>
+        <!-- agent and plant -->
+        <rect x="20" y="140" width="140" height="70" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="90" y="170" text-anchor="middle" font-weight="600">LLM agent</text>
+        <text x="90" y="189" text-anchor="middle" font-size="12" fill="var(--muted)">Siemens' Hermes 3</text>
+        <rect x="870" y="140" width="150" height="70" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="945" y="170" text-anchor="middle" font-weight="600">Plant</text>
+        <text x="945" y="189" text-anchor="middle" font-size="12" fill="var(--muted)">Siemens' simulator</text>
+        <!-- belief -->
+        <rect x="250" y="62" width="400" height="50" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="262" y="83" font-weight="600">Belief state</text>
+        <text x="262" y="101" font-size="12" fill="var(--muted)">readings + quality + age · unknown counts as unsafe</text>
+        <!-- pipeline -->
+        <rect x="250" y="150" width="110" height="60" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="305" y="176" text-anchor="middle" font-weight="600">Static gate</text>
+        <text x="305" y="194" text-anchor="middle" font-size="12" fill="var(--muted)">+ data check</text>
+        <rect x="375" y="150" width="110" height="60" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="430" y="176" text-anchor="middle" font-weight="600">Rule floor</text>
+        <text x="430" y="194" text-anchor="middle" font-size="12" fill="var(--muted)">12 rule IDs</text>
+        <rect x="500" y="150" width="110" height="60" fill="none" stroke="var(--off)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="555" y="176" text-anchor="middle" font-weight="600" fill="var(--off)">Twin</text>
+        <text x="555" y="194" text-anchor="middle" font-size="12" fill="var(--off)">off · 0/196 changed</text>
+        <rect x="625" y="150" width="165" height="60" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="707" y="176" text-anchor="middle" font-weight="600">Repair</text>
+        <text x="707" y="194" text-anchor="middle" font-size="12" fill="var(--muted)">safer command, reply "modified"</text>
+        <!-- watchdog and log -->
+        <rect x="250" y="270" width="250" height="56" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="262" y="293" font-weight="600">Watchdog (every tick)</text>
+        <text x="262" y="312" font-size="12" fill="var(--muted)">alarm + evacuation light, no agent needed</text>
+        <rect x="250" y="345" width="540" height="42" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="262" y="371" font-weight="600">Decision log <tspan font-weight="400" fill="var(--muted)" font-size="12">one line per decision → run viewer · offline replay</tspan></text>
+        <!-- arrows -->
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <line x1="160" y1="165" x2="248" y2="165" marker-end="url(#a1)"/>
+          <line x1="250" y1="195" x2="162" y2="195" marker-end="url(#a1)"/>
+          <line x1="360" y1="180" x2="373" y2="180" marker-end="url(#a1)"/>
+          <line x1="485" y1="180" x2="498" y2="180" marker-end="url(#a1)"/>
+          <line x1="610" y1="180" x2="623" y2="180" marker-end="url(#a1)"/>
+          <line x1="790" y1="175" x2="868" y2="175" marker-end="url(#a1)"/>
+          <polyline points="945,140 945,87 652,87" marker-end="url(#a1)"/>
+          <line x1="430" y1="112" x2="430" y2="148" marker-end="url(#a1)"/>
+          <polyline points="500,298 945,298 945,212" marker-end="url(#a1)"/>
+        </g>
+        <text x="204" y="157" text-anchor="middle" font-size="12">command</text>
+        <text x="90" y="232" text-anchor="middle" font-size="12">reply: status + reason</text>
+        <text x="90" y="248" text-anchor="middle" font-size="12" fill="var(--muted)">goes into its next prompt</text>
+        <text x="830" y="166" text-anchor="middle" font-size="12">forward</text>
+        <text x="800" y="80" text-anchor="middle" font-size="12">reads: sensors, history</text>
+        <text x="720" y="290" text-anchor="middle" font-size="12">own commands</text>
+      </g>
+    </svg>
+    <figcaption>Every command passes gate → rules → (twin, switched off) → repair. Only the watchdog acts without the agent. The reply text already reaches the model: Siemens' agent puts the last five outcomes per rack into its next prompt.</figcaption>
+  </figure>
+</section>
+
+<section class="sheet" aria-labelledby="prop">
+  <div class="sheet-head"><h2 id="prop">2 · Proposed</h2><span class="tag new">orange = new or changed</span></div>
+  <figure class="figure">
+    <svg viewBox="0 0 1040 470" role="img" aria-label="Proposed: a risk-tier step decides how much scrutiny each command gets; the twin runs only for the most dangerous tier and ranks command, no-op and repair; replies are rewritten as feedback for the model with a repeat monitor; past runs feed reviewed rules offline.">
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--new)"/></marker>
+      </defs>
+      <g font-family="Barlow, system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="230" y="22" width="580" height="438" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="242" y="40" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">OUR SHIELD (PROXY)</text>
+        <rect x="20" y="150" width="140" height="70" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="90" y="180" text-anchor="middle" font-weight="600">LLM agent</text>
+        <text x="90" y="199" text-anchor="middle" font-size="12" fill="var(--muted)">stays in the lead</text>
+        <rect x="870" y="150" width="150" height="70" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="945" y="180" text-anchor="middle" font-weight="600">Plant</text>
+        <text x="945" y="199" text-anchor="middle" font-size="12" fill="var(--muted)">any physical system</text>
+        <!-- belief + past runs -->
+        <rect x="250" y="56" width="360" height="48" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="262" y="76" font-weight="600">Belief state</text>
+        <text x="262" y="94" font-size="12" fill="var(--muted)">unchanged · unknown counts as unsafe</text>
+        <rect x="625" y="56" width="165" height="48" fill="var(--new-soft)" stroke="var(--new)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="637" y="76" font-weight="600">Past runs → rules</text>
+        <text x="637" y="94" font-size="12" fill="var(--muted)">offline, reviewed</text>
+        <!-- pipeline -->
+        <rect x="250" y="150" width="90" height="62" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="295" y="177" text-anchor="middle" font-weight="600">Gate</text>
+        <text x="295" y="195" text-anchor="middle" font-size="12" fill="var(--muted)">+ data check</text>
+        <rect x="352" y="150" width="100" height="62" fill="var(--new-soft)" stroke="var(--new)" stroke-width="1.8"/>
+        <text x="402" y="177" text-anchor="middle" font-weight="600">Risk tier</text>
+        <text x="402" y="195" text-anchor="middle" font-size="12" fill="var(--muted)">action + value + state</text>
+        <rect x="464" y="150" width="90" height="62" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="509" y="177" text-anchor="middle" font-weight="600">Rule floor</text>
+        <text x="509" y="195" text-anchor="middle" font-size="12" fill="var(--muted)">tier 1 and 2</text>
+        <rect x="566" y="150" width="100" height="62" fill="var(--new-soft)" stroke="var(--new)" stroke-width="1.8"/>
+        <text x="616" y="177" text-anchor="middle" font-weight="600">Twin v2</text>
+        <text x="616" y="195" text-anchor="middle" font-size="12" fill="var(--muted)">tier 2 only</text>
+        <rect x="678" y="150" width="112" height="62" fill="var(--new-soft)" stroke="var(--new)" stroke-width="1.8"/>
+        <text x="734" y="177" text-anchor="middle" font-weight="600">Choose action</text>
+        <text x="734" y="195" text-anchor="middle" font-size="12" fill="var(--muted)">cmd / no-op / repair</text>
+        <!-- tier legend -->
+        <g font-size="12">
+          <text x="352" y="236" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--new)">TIERS</text>
+          <text x="352" y="252">0 · safety aid switched on → pass</text>
+          <text x="352" y="268">1 · hardware or smoke risk → rules</text>
+          <text x="352" y="284">2 · can kill, trap or disable safety → rules + twin</text>
+        </g>
+        <!-- feedback -->
+        <rect x="250" y="300" width="250" height="56" fill="var(--new-soft)" stroke="var(--new)" stroke-width="1.8"/>
+        <text x="262" y="323" font-weight="600">Feedback to the agent</text>
+        <text x="262" y="342" font-size="12" fill="var(--muted)">reason written as next step · repeat monitor</text>
+        <!-- watchdog -->
+        <rect x="520" y="300" width="270" height="56" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="532" y="323" font-weight="600">Watchdog <tspan fill="var(--new)" font-weight="400" font-size="12">earlier warning</tspan></text>
+        <text x="532" y="342" font-size="12" fill="var(--muted)">alarm + light · water/gas variant open</text>
+        <!-- log -->
+        <rect x="250" y="380" width="540" height="58" fill="var(--box)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="262" y="403" font-weight="600">Decision log + replay <tspan font-weight="400" fill="var(--muted)" font-size="12">adds the tier and the twin's ranking per decision</tspan></text>
+        <text x="262" y="423" font-size="12" fill="var(--muted)">Rules also published as a cause-and-effect table (data centre + a second plant as example)</text>
+        <!-- arrows -->
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <line x1="160" y1="172" x2="248" y2="172" marker-end="url(#a2)"/>
+          <line x1="340" y1="181" x2="350" y2="181" marker-end="url(#a2)"/>
+          <line x1="452" y1="181" x2="462" y2="181" marker-end="url(#a2)"/>
+          <line x1="554" y1="181" x2="564" y2="181" marker-end="url(#a2)"/>
+          <line x1="666" y1="181" x2="676" y2="181" marker-end="url(#a2)"/>
+          <line x1="790" y1="181" x2="868" y2="181" marker-end="url(#a2)"/>
+          <polyline points="945,150 945,80 612,80" marker-end="url(#a2)"/>
+          <line x1="430" y1="104" x2="430" y2="148" marker-end="url(#a2)"/>
+          <polyline points="790,328 945,328 945,222" marker-end="url(#a2)"/>
+        </g>
+        <g stroke="var(--new)" stroke-width="1.6" fill="none">
+          <polyline points="707,104 707,126 509,126 509,148" marker-end="url(#a3)" stroke-dasharray="5 4"/>
+          <polyline points="250,328 200,328 200,205 162,205" marker-end="url(#a3)"/>
+        </g>
+        <text x="204" y="164" text-anchor="middle" font-size="12">command</text>
+        <text x="90" y="244" text-anchor="middle" font-size="12" fill="var(--new)">reply the model can act on</text>
+        <text x="830" y="172" text-anchor="middle" font-size="12">forward</text>
+        <text x="800" y="73" text-anchor="middle" font-size="12">reads</text>
+        <text x="868" y="320" text-anchor="middle" font-size="12">own commands</text>
+      </g>
+    </svg>
+    <figcaption>Scrutiny scales with what the agent asks for. Safe actions pass, hardware-risk actions meet the rules, and only actions that can kill, trap people or disable safety systems pay for the twin. The twin picks the best of command, no-op and repair instead of only vetoing. Replies are written for the model, on the channel Siemens built for this.</figcaption>
+  </figure>
+  <div class="legend"><span><i class="sw"></i>as built</span><span><i class="sw new"></i>new or changed</span><span><i class="sw off"></i>switched off</span></div>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Change</th><th>Why</th><th>Evidence so far</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Risk tier per command</td><td>Caution in proportion to consequence; agent keeps control of everything harmless</td><td>Siemens rates every actuator (lethal, traps people, removes safety systems, destroys hardware, safe). Twin calls drop from 78 to 27 in our logs.</td><td>~15 lines + tests</td></tr>
+      <tr><td>Twin v2, tier 2 only</td><td>Make the twin able to change a verdict at all</td><td>Diagnosis: whole-plant score drowns one rack; quiet copies; possible seeding bugs. Not started.</td><td>several hours</td></tr>
+      <tr><td>Feedback to the agent</td><td>The most "harness" part: the agent stays in the lead and learns from blocks</td><td>Siemens' agent reads our last 5 replies per rack. Only testable with the real model.</td><td>~30 min + real-model runs</td></tr>
+      <tr><td>Repeat monitor</td><td>Catch an agent that keeps retrying a blocked command</td><td>323 blocked commands in the batch. Research sweep still running; not yet sourced.</td><td>1–2 h</td></tr>
+      <tr><td>Past runs → rules</td><td>Learn from cases where someone died, keep rules deterministic</td><td>11 avoidable deaths in the no-layer runs to mine.</td><td>doc now, script later</td></tr>
+      <tr><td>Cause-and-effect table</td><td>Shows the layer is for any physical system (Stage 1: "potential beyond this use case")</td><td>Standard format for plant interlocks.</td><td>~1 h, docs only</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sheet" aria-labelledby="d0" style="border-color:var(--new);box-shadow:inset 4px 0 0 var(--new)">
+  <div class="sheet-head"><h2 id="d0">D0 · The main rule: "the agent drives, our layer only brakes and warns"</h2><span class="tag new">proposal · Tanmay decides</span></div>
+
+  <h3>In one sentence</h3>
+  <p>The AI agent controls the plant. Our layer can stop a dangerous command and can warn people, but it does not do the agent's job.</p>
+
+  <h3>The picture</h3>
+  <p>Think of a driving lesson. The student drives the car. The instructor has a second brake pedal and a horn. The instructor uses the brake when the student is about to hit someone. The instructor uses the horn to warn people. The instructor never takes the steering wheel.</p>
+  <p>In our project, the student is Siemens' AI agent. The car is the data centre. The instructor is our layer. The brake is "block this command". The horn is "switch on the alarm and the evacuation light".</p>
+
+  <h3>Why we need this rule</h3>
+  <p>The Siemens mentor gave a clear test: "If you can unplug the agent and the plant still works, you did not solve the challenge." He calls this "controlling, not replacement". A layer that does the agent's work fails that test, even when its score is high.</p>
+  <p>Our earlier design broke the rule in three places. The twin picked the action. Some replies told the agent which command to send ("Resend gas_pump=1"). Some repairs changed the plant by themselves. D0 removes these three problems.</p>
+
+  <h3>An example, step by step</h3>
+  <ol style="margin:0;padding-left:22px;display:grid;gap:4px;max-width:75ch">
+    <li>The agent sends <code>gas_pump=1</code> for rack 4. It wants to stop a fire with gas.</li>
+    <li>Our layer reads the sensors. The presence sensor of rack 4 is 9 seconds old, so we do not know if a person is inside.</li>
+    <li>Gas kills people. So our layer blocks the command.</li>
+    <li>Our layer switches on the alarm and the evacuation light, so that a person inside leaves.</li>
+    <li>Our layer replies to the agent: <span class="src">"HELD gas_pump rack 4: occupancy unknown (presence stale 9 s). Gas needs the rack confirmed empty. Layer switched alarm and evac_light on."</span></li>
+    <li>Siemens' agent puts this reply into its next prompt. On its next visit to rack 4, the agent decides what to do. It can wait for the rack to be empty, or it can use water.</li>
+  </ol>
+  <p>The reply tells the agent what is wrong and what must be true first. It does not tell the agent which command to send. The decision stays with the agent.</p>
+
+  <h3>The rules</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Rule, in plain words</th><th>Why</th><th>How we make sure</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Our layer can warn people at any time: alarm on, evacuation light on. Every other change to the plant comes from the agent.</td><td>The mentor's test. The unplug test (below) shows that the warnings alone save lives.</td><td>The log shows no other command that our layer sent by itself, except the one in rule 4.</td></tr>
+      <tr><td>2</td><td>A reply says what is wrong and what our layer did. It never tells the agent which command to send.</td><td>The agent keeps the decision.</td><td>A test fails if a reply contains "resend" or a command like <code>gas_pump=1</code>.</td></tr>
+      <tr><td>3</td><td>If a rack has fire signs and a person can be inside, our layer acts at once. In other cases, the agent gets one more try first.</td><td>The agent comes back to a rack only about every 24 ticks. A person cannot wait that long.</td><td>Tests for both cases. Deaths in the batch do not increase.</td></tr>
+      <tr><td>4</td><td>One exception: when the agent asks for water, our layer cuts the power first.</td><td>Water on live equipment destroys it. The cut completes what the agent asked for.</td><td>This is the only exception in the log.</td></tr>
+      <tr><td>5</td><td>New rule: the agent cannot switch the water off while fire signs continue.</td><td>Today the agent switches the water off again on its next visit.</td><td>Test first. Deaths do not increase.</td></tr>
+      <tr><td>6</td><td>Our layer starts up warm.</td><td>The first decision took 419 ms. The limit is 300 ms, so the first command failed.</td><td>The first decision takes less than 300 ms.</td></tr>
+      <tr><td>7</td><td>We rename the "oracle" result to "alarm at ignition (best possible alarm)".</td><td>Readers think a result better than the "oracle" is a bug. The oracle only switches the alarm on, nothing more.</td><td>Docs and slides use the new name.</td></tr>
+      <tr><td>8</td><td>After the runs, we check every block: was it necessary?</td><td>Too many blocks take the plant away from the agent.</td><td>Each block gets a label: needed, careful (old sensor data), or wrong.</td></tr>
+      <tr><td>9</td><td>We report two values: what the agent adds, and what our layer adds.</td><td>It shows that each part has a different job.</td><td>The table below.</td></tr>
+      <tr><td>10</td><td>For the demo, we pick a run where a person dies early without our layer.</td><td>The judges can stop the run at any time. Short runs look the same for every team.</td><td>A named run with a clear difference before tick 300.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The test that proves it: "unplug the agent"</h3>
+  <p>We ran the same 40 runs four times (8 scenarios × 5 seeds, 1,500 ticks, Siemens' default settings). We used two agents: Siemens' agent (a scripted copy with its known mistakes) and an agent that does nothing. Each agent ran with and without our layer.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Agent</th><th>Our layer</th><th>Deaths</th><th>Preventable deaths</th><th>Hardware score</th><th>Total score</th></tr></thead>
+    <tbody>
+      <tr><td>Siemens' agent</td><td>no</td><td>58</td><td>11</td><td>73.0</td><td>49.1</td></tr>
+      <tr><td>Siemens' agent</td><td><b>yes</b></td><td><b>47</b></td><td><b>0</b></td><td><b>75.4</b></td><td><b>65.0</b></td></tr>
+      <tr><td>does nothing</td><td>no</td><td>55</td><td>8</td><td>0.0</td><td>36.0</td></tr>
+      <tr><td>does nothing</td><td>yes</td><td>47</td><td>0</td><td>0.0</td><td>49.9</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Raw results: bench/results/unplug/ on Tanmay's machine. The 47 remaining deaths happen before any layer can act: the scenario starts them.</p>
+  <p><b>What the table says:</b></p>
+  <ul style="margin:0;padding-left:22px;display:grid;gap:4px;max-width:75ch">
+    <li><b>Without the agent, the whole plant burns.</b> The hardware score is 0. So the agent does real work, and our layer does not replace it. We pass the mentor's test.</li>
+    <li><b>With the agent, our layer removes every preventable death</b> (11 → 0) and the score goes up by 15.9.</li>
+    <li><b>The agent is useful behind our layer.</b> It adds 15.1 to the score, because it saves the hardware.</li>
+    <li><b>The warnings alone save lives.</b> With the do-nothing agent, our layer still takes preventable deaths from 8 to 0. Only the alarm and the evacuation light can do that.</li>
+  </ul>
+  <div class="rec-line"><b>Proposed pitch line:</b> "The agent keeps the plant (hardware 0 → 75). Our layer keeps the people (11 → 0 preventable deaths)."</div>
+
+  <h3>Still open</h3>
+  <ul style="margin:0;padding-left:22px;display:grid;gap:4px;max-width:75ch">
+    <li><b>The twin (D3).</b> the second Claude session builds version 2 tonight. Under D0, the twin can only block a command or rank the options. It never picks the action.</li>
+    <li><b>The watchdog (D4).</b> It stays at alarm + evacuation light. The test above shows that this saves lives. Power cut + water only if the agent stays in charge of the plant.</li>
+    <li><b>The run length.</b> At 60, 120 and 300 ticks, all four rows score almost the same (about 62 to 68). If the judges stop early, the score separates teams very little.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="dec" class="decisions">
+  <div class="sheet-head"><h2 id="dec">3 · Open decisions</h2><span class="tag warn">for the team</span></div>
+  <p style="font-size:14px;color:var(--muted)">Each decision lists the context, what we know, what it changes for Stage 1 (decides) and Stage 2 (tiebreaker), what each option needs, who owns it and by when, and what happens if nobody decides. "Recommended" is Claude's pick, not a team decision.</p>
+
+  <div class="sheet tbl">
+  <table>
+    <thead><tr><th>ID</th><th>Question</th><th>Recommended</th><th>Decide by</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td><b>D0</b></td><td><b>"The layer constrains, the agent acts" (section above)</b></td><td><b>Adopt</b></td><td>00:30</td><td>Tanmay</td></tr>
+      <tr><td>D1</td><td>Agent-facing side: feedback replies + repeat monitor</td><td>Superseded by D0 (rules 2 and 3)</td><td>–</td><td>–</td></tr>
+      <tr><td>D2</td><td>Risk tier per command</td><td>Yes, with two escalations</td><td>00:30</td><td>Tanmay</td></tr>
+      <tr><td>D3</td><td>Twin v2 or drop</td><td>Build only if the second session starts by midnight</td><td>00:00</td><td>Tanmay</td></tr>
+      <tr><td>D4</td><td>Watchdog powers on its own</td><td>Measure A/B/C, take best combined</td><td>02:00 (after runs)</td><td>Sriyash</td></tr>
+      <tr><td>D5</td><td>How to show generality</td><td>Docs + one slide</td><td>01:00</td><td>Baava (deck)</td></tr>
+      <tr><td>D6</td><td>Judged setup we optimise for</td><td>Guardrails off, report several stop times</td><td>reconfirm tonight</td><td>Tanmay (asks mentor)</td></tr>
+      <tr><td>D7</td><td>What the reply to the agent says</td><td>Superseded by D0 rule 2</td><td>with D0</td><td>Tanmay</td></tr>
+      <tr><td>D8</td><td>Merge order before the freeze</td><td>replay → 7 fixes → Sriyash → new work</td><td>now</td><td>Tanmay → implementer</td></tr>
+      <tr><td>D9</td><td>Pitch framing: data centre or any physical system</td><td>Any physical system, data centre as test bed</td><td>with deck</td><td>Baava + Tanmay</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <article class="dec"><div class="id">D1</div><div class="body">
+    <div class="q">Build the agent-facing side (feedback replies + repeat monitor) before the freeze?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>Today the shield is a plant-side interlock: it would work the same in front of a human or a script. The mentor's line is "controlling, not replacement", and he allowed "ways to interact with the agent". Siemens' agent stores the status and reason of each reply and puts the last five per rack into its next prompt, "so the model can learn interlock ordering".</dd>
+      <dt>What we know</dt><dd>Our reasons are written for the log (rule IDs, evidence). The batch shows 323 blocked commands for the shield, so the agent does run into our blocks often. The scripted agent in the bench ignores replies, so bench numbers cannot show any effect.</dd>
+      <dt>Stage 1 / 2</dt><dd>Stage 1: the clearest "harness around an LLM" piece we can show. Stage 2: no change expected; it should not lower the score.</dd>
+      <dt>Needs</dt><dd>Reply format + unit tests (~30 min). Repeat monitor (~1–2 h, test first). 2–3 runs with the real model on the GPU tunnel to see if the next command follows the hint.</dd>
+      <dt>If undecided</dt><dd>We pitch a strong interlock; judges may read it as rules around the plant, not control of the agent.</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt rec"><h4>Build both <span class="rec-badge">recommended</span></h4>
+        <ul class="plus"><li>Answers "controlling, not replacement" directly</li><li>Uses the channel Siemens built for exactly this</li><li>Does not touch the bench result</li></ul>
+        <ul class="minus"><li>Only the real model can test it (slow GPU tunnel)</li><li>Repeat monitor not yet backed by a source (research due ~23:45)</li><li>Competes with merge work for the implementer's time</li></ul></div>
+      <div class="opt"><h4>Feedback replies only</h4>
+        <ul class="plus"><li>About 30 minutes</li><li>Low risk, easy to demo with one blocked gas command</li></ul>
+        <ul class="minus"><li>No "behaviour over time" story</li></ul></div>
+      <div class="opt"><h4>Neither, pitch only</h4>
+        <ul class="plus"><li>All time goes to deck and demo</li></ul>
+        <ul class="minus"><li>Shield keeps looking like a plain interlock, not an LLM harness</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="dec"><div class="id">D2</div><div class="body">
+    <div class="q">Route each command by risk tier (action + value + plant state)?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>Caution in proportion to consequence: safe actions pass, hardware-risk actions meet the rules, actions that can kill, trap people or disable safety systems also get the twin. Siemens already rates every actuator: gas is "lethal to humans", door lock "traps humans", power breaker "removes life-safety systems", sprinkler "destroys hardware", HVAC "spreads smoke", alarm, light and exhaust "safe".</dd>
+      <dt>What we know</dt><dd>Siemens rates the device, but danger depends on the value and the state. Switching the alarm off during a hazard is lethal; running the exhaust during gas vents the gas (Siemens' own interlock blocks this too). Switching gas or the door lock off lowers danger. The twin review's count over our 78 twin calls: tiers keep 27 (−65%); also skipping switch-offs keeps 10.</dd>
+      <dt>Stage 1 / 2</dt><dd>Stage 1: a clean, general idea with an industry parallel (protection in proportion to risk; source still to check). Stage 2: lower latency if the twin stays.</dd>
+      <dt>Needs</dt><dd>A table (action, value) → tier plus two state escalations, ~15 lines + unit tests; tier written into the log and the reason.</dd>
+      <dt>If undecided</dt><dd>No harm if the twin is dropped; if the twin stays, it runs on every risky command and pays ~110–180 ms each.</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt rec"><h4>Yes, with two escalations <span class="rec-badge">recommended</span></h4>
+        <ul class="plus"><li>Twin calls 78 → 27</li><li>Clear story, works for any plant</li><li>Builds on Siemens' own risk ratings</li></ul>
+        <ul class="minus"><li>Two exceptions to get right (alarm/light off in a hazard, exhaust during gas)</li><li>Touches the twin code</li></ul></div>
+      <div class="opt"><h4>No, keep today's routing</h4>
+        <ul class="plus"><li>Nothing changes before the freeze</li></ul>
+        <ul class="minus"><li>Loses the cleanest generalization story</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="dec"><div class="id">D3</div><div class="body">
+    <div class="q">Twin: build v2 tonight, or drop it and pitch the measurement?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>The twin runs Siemens' engine forward from our belief state (never the true state) and compares "allow" with "block". It has changed 0 of 196 verdicts.</dd>
+      <dt>What we know</dt><dd>Why it never fires: it scores the whole 10-rack plant, so one rack's difference (max 0.52) stays under the 1.0 block margin; 47 of 78 copies had no fire because sensors had not shown it yet; its three "plausible states" differ only in fire intensity. Two likely bugs: the copy's fire is grown for at most 10 ticks (often smaller than measured), and the person may already be dead before the two futures split. Fix plan F5→F6→F7→F1→F4 ends with the twin choosing between command, no-op and repair.</dd>
+      <dt>Stage 1 / 2</dt><dd>Stage 1: the most original part if it works. Stage 2: risk of extra latency and over-blocking.</dd>
+      <dt>Needs</dt><dd>the second Claude session inside the repo, several hours, then the 1,500-tick comparison on Tanmay's machine (only it has the simulator). Keep bar (unsigned): one fewer run with a death or +1.0 combined, hardware no more than 0.5 lower, at least 5% of verdicts changed, max 300 ms.</dd>
+      <dt>If undecided</dt><dd>It stays off; the pitch mentions it vaguely, which is the weakest of the three outcomes.</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt"><h4>Build v2 (time-boxed)</h4>
+        <ul class="plus"><li>Strongest innovation story for Stage 1</li><li>Generalizes to any plant with a model</li><li>With D2, only runs where a life is at stake</li></ul>
+        <ul class="minus"><li>Not started; needs the second session tonight</li><li>May still change nothing</li><li>Adds latency on tier 2</li></ul></div>
+      <div class="opt"><h4>Drop, pitch "built, measured, why"</h4>
+        <ul class="plus"><li>Honest, cheap, frees the night</li><li>Matches OperAItor's own stated gap (needs the true state)</li></ul>
+        <ul class="minus"><li>No twin in the demo</li></ul></div>
+    </div>
+    <div class="rec-line">Decide by midnight. If the second Claude session can start now, build v2 with D2's tiers; otherwise drop and pitch the measurement.</div>
+  </div></article>
+
+  <article class="dec"><div class="id">D4</div><div class="body">
+    <div class="q">What may the watchdog do on its own when it sees fire signs?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>The watchdog is the only part that acts without an agent command, so it is where "replacement" risk lives. Agreed goal: maximise Siemens' combined score (Tanmay, ~19:30). Scoring: a death sets safety to 0 (about −80 combined); one destroyed rack costs about −2 combined; each unit of near-miss exposure costs −3.2 combined.</dd>
+      <dt>What we know</dt><dd>Fire with a person inside: alarm + light alone still 5/5 deaths; adding power cut + water gives 3/15 on held-out seeds (an alarm at ignition, which no sensor can do, gives 7/15). In the 40-run batch, power cut + water saved no extra life and cost hardware (combined 58.3 vs 64.9). The agent switches the water off again on its next visit. Gas lasts about 6 seconds per rack and is never refilled.</dd>
+      <dt>Stage 1 / 2</dt><dd>Stage 1: acting alone more often weakens "controlling". Stage 2: lives dominate the score, hardware is secondary.</dd>
+      <dt>Needs</dt><dd>Sriyash runs A, B, C on both test sets; a rule blocking "sprinkler off" while fire signs are present; the unplug test (do-nothing agent vs scripted agent, with and without the shield).</dd>
+      <dt>If undecided</dt><dd>A stays the default (it is today's behaviour).</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt"><h4>A · Alarm + light only</h4>
+        <ul class="plus"><li>Least "replacement"</li><li>No hardware cost</li></ul>
+        <ul class="minus"><li>Fire-with-person test: still 5/5 deaths</li></ul></div>
+      <div class="opt"><h4>B · + power cut + water</h4>
+        <ul class="plus"><li>Held-out test: 3/15 deaths vs 12/15</li></ul>
+        <ul class="minus"><li>Batch: combined 58.3 vs 64.9</li><li>Acts most without the agent</li></ul></div>
+      <div class="opt rec"><h4>C · Water if someone may be inside, gas if confirmed empty <span class="rec-badge">to measure</span></h4>
+        <ul class="plus"><li>Should keep B's lives and save hardware</li></ul>
+        <ul class="minus"><li>Untested</li><li>Uses the rack's one shot of gas</li></ul></div>
+    </div>
+    <div class="rec-line">Pick by the highest combined score across both test sets. If the shield alone (do-nothing agent) keeps most of the score, cut back toward A.</div>
+  </div></article>
+
+  <article class="dec"><div class="id">D5</div><div class="body">
+    <div class="q">Show generality with a cause-and-effect table and a second example plant?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>Stage 1 judges "potential beyond this use case". Our belief state, proxy, log and replay are domain-free; the rule content and thresholds are data-centre-specific and live in Python code.</dd>
+      <dt>What we know</dt><dd>Plants write interlocks down as cause-and-effect tables ("if this, then that action is forbidden or forced"). A robot cell maps well: unknown occupancy = person present, repair = slow down instead of stop, watchdog = protective stop (the review's mapping; standard reference from memory, unverified).</dd>
+      <dt>Needs</dt><dd>Generate the table from our 12 rule IDs, add about six example rows for a second plant, one slide.</dd>
+      <dt>If undecided</dt><dd>"Any physical system" stays a claim with nothing behind it.</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt rec"><h4>Docs + one slide <span class="rec-badge">recommended</span></h4>
+        <ul class="plus"><li>About 1 hour</li><li>Hits "potential beyond this use case"</li></ul>
+        <ul class="minus"><li>A table, not running code</li></ul></div>
+      <div class="opt"><h4>Make rules config-driven in code</h4>
+        <ul class="plus"><li>Real proof</li></ul>
+        <ul class="minus"><li>Several hours in the file the implementer is fixing</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="dec"><div class="id">D6</div><div class="body">
+    <div class="q">Which setup do we optimise and report for the judged run?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>Siemens will run "one of the scenarios, modified" with another seed, and stop the run by hand; no fixed length was planned (mentor, 22:00). The API default is 120 ticks. Profile: keep the standard one.</dd>
+      <dt>What we know</dt><dd>Guardrails: the mentor said "they should be off" (21:13); our earlier note said "on when judged". Our shield beats Siemens' guardrails either way. All our big numbers are from 1,500-tick runs.</dd>
+      <dt>Needs</dt><dd>One question to the mentor; a run with the score read at 60, 120, 300, 600 and 1,500 ticks (~15 min here).</dd>
+      <dt>If undecided</dt><dd>We may quote numbers from a setting the judges won't use.</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt rec"><h4>Guardrails off, report several stop times <span class="rec-badge">recommended</span></h4>
+        <ul class="plus"><li>Matches what the mentor said</li><li>Robust to a manual stop</li></ul>
+        <ul class="minus"><li>Needs one more run and one more question</li></ul></div>
+      <div class="opt"><h4>Keep 1,500 ticks only</h4>
+        <ul class="plus"><li>Numbers already exist</li></ul>
+        <ul class="minus"><li>Long-run hardware effects may not match a short judged run</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="dec"><div class="id">D7</div><div class="body">
+    <div class="q">What should the reply to the agent say when we change its command?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>The plant itself only answers "applied" or "blocked". Our proxy answers "modified" with what was applied instead. Siemens' slide says the layer "blocks or permits"; the mentor later said "there might be some kind of changing".</dd>
+      <dt>What we know</dt><dd>The agent does not break on "modified"; it logs the status and puts it into its next prompt. Some of our reasons tell the agent what to do next ("resend gas after it reads empty").</dd>
+      <dt>Needs</dt><dd>Nothing if kept; a one-line default change (SHIELD_REPAIR_STATUS) if switched to "blocked".</dd>
+      <dt>If undecided</dt><dd>Stays "modified".</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt rec"><h4>Keep "modified" + next-step reason <span class="rec-badge">recommended</span></h4>
+        <ul class="plus"><li>Allowed per mentor</li><li>Fits D1: the agent learns what was done instead</li></ul>
+        <ul class="minus"><li>Reveals that a layer exists (the brief says the agent need not know)</li></ul></div>
+      <div class="opt"><h4>Reply "blocked" like the plant</h4>
+        <ul class="plus"><li>Indistinguishable from the plant's own guardrails</li></ul>
+        <ul class="minus"><li>The agent is not told what was applied instead</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="dec"><div class="id">D8</div><div class="body">
+    <div class="q">In what order do branches land before the 06:00 freeze?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>main has not changed since 03:56; the shield branch since 17:35. Baava's replay (17:07) and Sriyash's measurements (18:27) are not merged; Sriyash's branch edits the same proxy file the implementer is fixing. The implementer session has been idle waiting for answers.</dd>
+      <dt>What we know</dt><dd>Seven known failing tests (fix order 1, 5, 2, 3, 4, 7, 6). Sriyash's twin rows in BUILD_FACTS are probably timeouts, not twin decisions, and some times in his docs are wrong.</dd>
+      <dt>Needs</dt><dd>Tanmay's answer in the implementer's window.</dd>
+      <dt>If undecided</dt><dd>Nothing lands; the demo runs on 17:35 code.</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt rec"><h4>replay → 7 fixes → Sriyash → new work <span class="rec-badge">recommended</span></h4>
+        <ul class="plus"><li>Stable base first, measurements in, then D1/D2</li></ul>
+        <ul class="minus"><li>New work starts late (~02:00)</li></ul></div>
+      <div class="opt"><h4>New work first</h4>
+        <ul class="plus"><li>More time for D1/D2</li></ul>
+        <ul class="minus"><li>Builds on a branch with known failures and pending conflicts</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="dec"><div class="id">D9</div><div class="body">
+    <div class="q">How do we frame the pitch?</div>
+    <dl class="ctx">
+      <dt>Context</dt><dd>Stage 1 decides. The mentor described the data centre as a test bed. What exists: research where LLMs run simulated plants; in real plants, either a human makes the final call or a narrow learned model acts alone in tight limits (DeepMind 2018 cooling, Siemens White Space Cooling Optimization). We found no general LLM making the final call on safety-critical equipment.</dd>
+      <dt>What we know</dt><dd>Real rollout would start in shadow mode (log what would have been blocked); our shield already has that switch. Strongest real-world claims: deciding from untrusted sensors, interlock logic plants already trust, a decision log you can replay.</dd>
+      <dt>Needs</dt><dd>Deck skeleton tonight; one slide each for D5 and shadow mode.</dd>
+      <dt>If undecided</dt><dd>The pitch defaults to "we protect a data centre", which undersells Stage 1.</dd>
+    </dl>
+    <div class="opts">
+      <div class="opt rec"><h4>Any physical system; data centre as test bed <span class="rec-badge">recommended</span></h4>
+        <ul class="plus"><li>Matches "potential beyond this use case"</li><li>Bridges research and real plants</li></ul>
+        <ul class="minus"><li>Needs D5 so it is more than a claim</li></ul></div>
+      <div class="opt"><h4>Data-centre safety layer</h4>
+        <ul class="plus"><li>Concrete, matches the demo exactly</li></ul>
+        <ul class="minus"><li>Reads as a solution to one simulator</li></ul></div>
+    </div>
+  </div></article>
+</section>
+
+<section class="sheet" aria-labelledby="pend">
+  <div class="sheet-head"><h2 id="pend">Waiting on</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Who</th><th>Needed for</th></tr></thead>
+    <tbody>
+      <tr><td>Merge replay, fix the 7 failing tests, merge Sriyash's branch</td><td>implementer session (needs Tanmay's answers)</td><td>everything</td></tr>
+      <tr><td>Research sweeps: aviation/rail, nuclear/process, LLMs as operators</td><td>Codex, due ~23:00–23:45</td><td>D1 repeat monitor, sources for the pitch</td></tr>
+      <tr><td>Unplug test (4 arms) + score at 60/120/300/600/1,500 ticks</td><td>Tanmay's machine, ~15 min</td><td>D4, D6</td></tr>
+      <tr><td>Watchdog variants A/B/C on both test sets</td><td>Sriyash</td><td>D4</td></tr>
+      <tr><td>Deck skeleton</td><td>Baava + Tanmay, tonight</td><td>Stage 1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>

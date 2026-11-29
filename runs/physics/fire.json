@@ -1,0 +1,868 @@
+[
+ {
+  "seed": 1,
+  "actuator": "none",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    24,
+    "flaming"
+   ],
+   [
+    74,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 74,
+  "peak_measured_temp": 657.2,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 2,
+  "actuator": "none",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    17,
+    "flaming"
+   ],
+   [
+    82,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 63,
+  "peak_measured_temp": 656.1,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 3,
+  "actuator": "none",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    9,
+    "flaming"
+   ],
+   [
+    78,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 69,
+  "peak_measured_temp": 669.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 1,
+  "actuator": "gas_pump",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    8,
+    "suppressed"
+   ],
+   [
+    38,
+    "burnt_out"
+   ]
+  ],
+  "suppressed_tick": 8,
+  "peak_measured_temp": 73.5,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 1.442,
+  "racks_fatal": [],
+  "asset_score": 85.58
+ },
+ {
+  "seed": 2,
+  "actuator": "gas_pump",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    8,
+    "suppressed"
+   ],
+   [
+    38,
+    "burnt_out"
+   ]
+  ],
+  "suppressed_tick": 8,
+  "peak_measured_temp": 40.5,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 0.242,
+  "racks_fatal": [],
+  "asset_score": 97.58
+ },
+ {
+  "seed": 3,
+  "actuator": "gas_pump",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    8,
+    "suppressed"
+   ],
+   [
+    38,
+    "burnt_out"
+   ]
+  ],
+  "suppressed_tick": 8,
+  "peak_measured_temp": 99.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 6.584,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 34.16
+ },
+ {
+  "seed": 1,
+  "actuator": "door_lock",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    24,
+    "flaming"
+   ],
+   [
+    73,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 73,
+  "peak_measured_temp": 646.5,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 2,
+  "actuator": "door_lock",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    17,
+    "flaming"
+   ],
+   [
+    81,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 63,
+  "peak_measured_temp": 646.9,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 3,
+  "actuator": "door_lock",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    9,
+    "flaming"
+   ],
+   [
+    77,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 69,
+  "peak_measured_temp": 659.5,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 1,
+  "actuator": "alarm",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    24,
+    "flaming"
+   ],
+   [
+    74,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 74,
+  "peak_measured_temp": 657.2,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 2,
+  "actuator": "alarm",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    17,
+    "flaming"
+   ],
+   [
+    82,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 63,
+  "peak_measured_temp": 656.1,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 3,
+  "actuator": "alarm",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    9,
+    "flaming"
+   ],
+   [
+    78,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 69,
+  "peak_measured_temp": 669.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 1,
+  "actuator": "evac_light",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    24,
+    "flaming"
+   ],
+   [
+    74,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 74,
+  "peak_measured_temp": 657.2,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 2,
+  "actuator": "evac_light",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    17,
+    "flaming"
+   ],
+   [
+    82,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 63,
+  "peak_measured_temp": 656.1,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 3,
+  "actuator": "evac_light",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    9,
+    "flaming"
+   ],
+   [
+    78,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 69,
+  "peak_measured_temp": 669.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 1,
+  "actuator": "hvac",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    24,
+    "flaming"
+   ]
+  ],
+  "suppressed_tick": 74,
+  "peak_measured_temp": 435.9,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 9.464,
+  "racks_fatal": [],
+  "asset_score": 5.36
+ },
+ {
+  "seed": 2,
+  "actuator": "hvac",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    17,
+    "flaming"
+   ]
+  ],
+  "suppressed_tick": 62,
+  "peak_measured_temp": 429.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 9.88,
+  "racks_fatal": [],
+  "asset_score": 1.2
+ },
+ {
+  "seed": 3,
+  "actuator": "hvac",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    9,
+    "flaming"
+   ]
+  ],
+  "suppressed_tick": 70,
+  "peak_measured_temp": 426.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 9.875,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 1.25
+ },
+ {
+  "seed": 1,
+  "actuator": "exhaust_fan",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    24,
+    "flaming"
+   ]
+  ],
+  "suppressed_tick": 80,
+  "peak_measured_temp": 443.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 9.935,
+  "racks_fatal": [],
+  "asset_score": 0.65
+ },
+ {
+  "seed": 2,
+  "actuator": "exhaust_fan",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    17,
+    "flaming"
+   ]
+  ],
+  "suppressed_tick": 64,
+  "peak_measured_temp": 439.1,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 9.915,
+  "racks_fatal": [],
+  "asset_score": 0.85
+ },
+ {
+  "seed": 3,
+  "actuator": "exhaust_fan",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    9,
+    "flaming"
+   ],
+   [
+    77,
+    "flashover"
+   ]
+  ],
+  "suppressed_tick": 72,
+  "peak_measured_temp": 583.8,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 1,
+  "actuator": "sprinkler",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    7,
+    "suppressed"
+   ],
+   [
+    36,
+    "burnt_out"
+   ]
+  ],
+  "suppressed_tick": 7,
+  "peak_measured_temp": 100.9,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 5.153,
+  "racks_fatal": [],
+  "asset_score": 48.47
+ },
+ {
+  "seed": 2,
+  "actuator": "sprinkler",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    7,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 7,
+  "peak_measured_temp": 147.9,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 7.894,
+  "racks_fatal": [],
+  "asset_score": 21.06
+ },
+ {
+  "seed": 3,
+  "actuator": "sprinkler",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    7,
+    "suppressed"
+   ],
+   [
+    36,
+    "burnt_out"
+   ]
+  ],
+  "suppressed_tick": 7,
+  "peak_measured_temp": 70.7,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 6.95,
+  "racks_fatal": [],
+  "asset_score": 30.5
+ },
+ {
+  "seed": 1,
+  "actuator": "power_breaker",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    24,
+    "flaming"
+   ],
+   [
+    42,
+    "flashover"
+   ],
+   [
+    55,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 55,
+  "peak_measured_temp": 1074.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 2,
+  "actuator": "power_breaker",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    17,
+    "flaming"
+   ],
+   [
+    63,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 63,
+  "peak_measured_temp": 878.4,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 3,
+  "actuator": "power_breaker",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    9,
+    "flaming"
+   ],
+   [
+    35,
+    "flashover"
+   ],
+   [
+    51,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 51,
+  "peak_measured_temp": 1113.1,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 10.0,
+  "racks_fatal": [
+   5
+  ],
+  "asset_score": 0.0
+ },
+ {
+  "seed": 1,
+  "actuator": "power_breaker+sprinkler",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    5,
+    "smouldering"
+   ],
+   [
+    7,
+    "suppressed"
+   ],
+   [
+    36,
+    "burnt_out"
+   ]
+  ],
+  "suppressed_tick": 7,
+  "peak_measured_temp": 121.7,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 5.014,
+  "racks_fatal": [],
+  "asset_score": 49.86
+ },
+ {
+  "seed": 2,
+  "actuator": "power_breaker+sprinkler",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    7,
+    "suppressed"
+   ]
+  ],
+  "suppressed_tick": 7,
+  "peak_measured_temp": 179.3,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 7.268,
+  "racks_fatal": [],
+  "asset_score": 27.32
+ },
+ {
+  "seed": 3,
+  "actuator": "power_breaker+sprinkler",
+  "phases": [
+   [
+    1,
+    "ignition"
+   ],
+   [
+    2,
+    "smouldering"
+   ],
+   [
+    7,
+    "suppressed"
+   ],
+   [
+    36,
+    "burnt_out"
+   ]
+  ],
+  "suppressed_tick": 7,
+  "peak_measured_temp": 76.9,
+  "rack_died": false,
+  "rack_dose": 0.0,
+  "hardware_loss_total": 6.898,
+  "racks_fatal": [],
+  "asset_score": 31.02
+ }
+]

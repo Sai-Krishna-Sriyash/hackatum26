@@ -1,0 +1,31 @@
+[
+ {
+  "seed": 1,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 2,
+  "racks_alarmed": [
+   6
+  ],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 3,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 4,
+  "racks_alarmed": [
+   2
+  ],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 5,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ }
+]

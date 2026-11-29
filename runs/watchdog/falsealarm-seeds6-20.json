@@ -1,0 +1,80 @@
+[
+ {
+  "seed": 6,
+  "racks_alarmed": [
+   3,
+   5
+  ],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 7,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 8,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 9,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 10,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 11,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 12,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 13,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 14,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 15,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 16,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 17,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 18,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 19,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ },
+ {
+  "seed": 20,
+  "racks_alarmed": [],
+  "racks_fire_evidence": []
+ }
+]

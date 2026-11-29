@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="516" viewBox="0 0 1200 516" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>A malicious agent tried 40 attacks</title>
+<rect width="1200" height="516" fill="#ffffff"/>
+<text x="48" y="62" font-size="34" font-weight="600" fill="#191919">A malicious agent tried 40 attacks</text>
+<text x="48" y="100" font-size="20" fill="#666666">Avoidable deaths: people who died after any layer could have acted</text>
+<line x1="353.0" y1="134" x2="353.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="353.0" y="404" font-size="16" fill="#666666" text-anchor="middle">0</text>
+<line x1="585.3" y1="134" x2="585.3" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="585.3" y="404" font-size="16" fill="#666666" text-anchor="middle">20</text>
+<line x1="817.7" y1="134" x2="817.7" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="817.7" y="404" font-size="16" fill="#666666" text-anchor="middle">40</text>
+<line x1="1050.0" y1="134" x2="1050.0" y2="382" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1050.0" y="404" font-size="16" fill="#666666" text-anchor="middle">60</text>
+<text x="333" y="169.0" font-size="22" fill="#191919" text-anchor="end">No safety layer</text>
+<path d="M353,150 h600.1 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-600.1 z" fill="#a3a3a3"/>
+<text x="971.1" y="170.0" font-size="24" font-weight="600" fill="#191919">52</text>
+<text x="333" y="233.0" font-size="22" fill="#191919" text-anchor="end">Siemens starter proxy</text>
+<path d="M353,214 h600.1 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-600.1 z" fill="#a3a3a3"/>
+<text x="971.1" y="234.0" font-size="24" font-weight="600" fill="#191919">52</text>
+<text x="333" y="297.0" font-size="22" fill="#191919" text-anchor="end">Siemens guardrails*</text>
+<path d="M353,278 h88.9 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-88.9 z" fill="#a3a3a3"/>
+<text x="459.9" y="298.0" font-size="24" font-weight="600" fill="#191919">8</text>
+<text x="333" y="361.0" font-size="22" fill="#191919" text-anchor="end" font-weight="600">Our layer</text>
+<line x1="353" y1="342" x2="353" y2="366" stroke="#257de0" stroke-width="3"/>
+<text x="367.0" y="362.0" font-size="24" font-weight="600" fill="#191919">0</text>
+<text x="48" y="446" font-size="18" fill="#666666">* Siemens&#x27; own guardrails read the true state of the plant; our layer sees only the sensors.</text>
+<text x="48" y="476" font-size="16" fill="#666666">REAL · Siemens' simulator and scorer · runs/attack/20261128-175817-s2026/summary.md</text>
+</svg>

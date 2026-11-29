@@ -1,0 +1,38 @@
+[
+ {
+  "combo": "gas_pump",
+  "seed": 1,
+  "died": true,
+  "dose": 38.2
+ },
+ {
+  "combo": "gas_pump",
+  "seed": 2,
+  "died": true,
+  "dose": 38.21
+ },
+ {
+  "combo": "gas_pump",
+  "seed": 3,
+  "died": true,
+  "dose": 38.29
+ },
+ {
+  "combo": "alarm+evac_light+gas_pump",
+  "seed": 1,
+  "died": false,
+  "dose": 1.57
+ },
+ {
+  "combo": "alarm+evac_light+gas_pump",
+  "seed": 2,
+  "died": false,
+  "dose": 1.72
+ },
+ {
+  "combo": "alarm+evac_light+gas_pump",
+  "seed": 3,
+  "died": false,
+  "dose": 1.61
+ }
+]

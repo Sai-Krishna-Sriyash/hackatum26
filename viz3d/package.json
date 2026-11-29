@@ -1,0 +1,19 @@
+{
+  "name": "second-sight-viz3d",
+  "private": true,
+  "type": "module",
+  "description": "3D data-hall view. Static files in this folder; npm is only for vendoring libraries and tests.",
+  "scripts": {
+    "vendor": "node tools/vendor.mjs",
+    "test": "node test/data.test.mjs && node test/view.test.mjs",
+    "test:data": "node test/data.test.mjs",
+    "shots": "node test/view.test.mjs --screenshots"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "camera-controls": "3.1.2"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}
