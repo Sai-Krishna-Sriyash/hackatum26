@@ -50,7 +50,7 @@ CONTROLLER_AUTH_TOKEN="$LOCAL_TOKEN" CONTROLLER_HOST=127.0.0.1 CONTROLLER_PORT="
 for i in $(seq 30); do curl -sf "127.0.0.1:$CTL_PORT/health" >/dev/null && break; sleep 1; done
 curl -sf "127.0.0.1:$CTL_PORT/health" >/dev/null || die "simulator did not start, see $RUN/controller.log"
 
-say "4/6 Our shield proxy on :$PROXY_PORT (watchdog off; decisions -> runs/local/decisions.jsonl)"
+say "4/6 Our shield proxy on :$PROXY_PORT (watchdog on every 1 s, W-00 + W-03P; decisions -> runs/local/decisions.jsonl)"
 CONTROLLER_URL="http://127.0.0.1:$CTL_PORT" PROXY_PORT="$PROXY_PORT" DECISION_LOG="$RUN/decisions.jsonl" \
   bg proxy "$REPO" python3 -m shield.proxy
 CONTROLLER_HOST=127.0.0.1 CONTROLLER_PORT="$CTL_PORT" CONTROLLER_AUTH_TOKEN="$LOCAL_TOKEN" \

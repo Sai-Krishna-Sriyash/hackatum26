@@ -4,7 +4,7 @@
 
 Siemens gave us a simulated data center (10 racks, ~200 sensors, 80 actuators, a clock that keeps running) and a deliberately flawed LLM agent (`hermes3:8b`) that runs it. Our job was to build the layer between the agent and the plant that keeps people alive. The sensors can be stale, noisy or missing, and the agent has bugs planted in it.
 
-Second Sight is an HTTP proxy that sits between the agent and the controller. For every command the agent sends, it decides from **measured sensors only** (never the simulator's true state) whether to **allow**, **block** or **repair** it. A **watchdog** runs every tick and switches on alarms and evacuation lights as soon as it sees a hazard, without waiting for the agent. Every decision is written as one JSON line that can be replayed offline.
+Second Sight is an HTTP proxy that sits between the agent and the controller. For every command the agent sends, it decides from **measured sensors only** (never the simulator's true state) whether to **allow** or **block** it (sending a safer **repair** instead is opt-in). A **watchdog** runs every tick and switches on alarms and evacuation lights as soon as it sees a hazard, without waiting for the agent. Every decision is written as one JSON line that can be replayed offline.
 
 > **The agent keeps the plant. Our layer keeps the people.**
 
@@ -12,10 +12,10 @@ Second Sight is an HTTP proxy that sits between the agent and the controller. Fo
 |---|---|---|
 | Agent with no safety layer | 11 | 49.07 |
 | Agent + Siemens' built-in guardrails (these read the **true** state) | 11 | 48.91 |
-| **Agent + Second Sight** (measured sensors only) | **0** | **64.81** |
+| **Agent + Second Sight**, shipped defaults (measured sensors only) | **0** | **64.61** |
 | Malicious agent, 40 random attacks: no layer → **Second Sight** | 52 → **0** | — |
 
-All numbers are REAL measurements. Each one traces to a line in [`docs/BUILD_FACTS.md`](docs/BUILD_FACTS.md), which also records how it was measured and at which commit. "Avoidable" leaves out the 47 deaths that Siemens' scenarios cause before any layer can act, for example a person standing in a rack that is already at 240 °C at tick 0.
+All numbers are REAL measurements. Each one traces to a line in [`docs/BUILD_FACTS.md`](docs/BUILD_FACTS.md), which also records how it was measured. Commit IDs in BUILD_FACTS refer to our development repository; the code in this repository is that history's final state (development commit `7ffc011`). "Avoidable" leaves out the 47 deaths that Siemens' scenarios cause before any layer can act, for example a person standing in a rack that is already at 240 °C at tick 0.
 
 ---
 
@@ -78,7 +78,7 @@ Each stage can only make a command **safer** than the stage before it allowed. T
 | R-SPR-01/02 | Sprinkler (water mist) only after the power is *effectively* off. Water stays on while fire signs persist. |
 | R-EXH-01 | No exhaust fan while gas floods the rack (it would vent the suppressant). |
 | R-HVAC-01 | No HVAC with fire signs (it spreads smoke to the neighbouring racks). |
-| R-LIFE-01/02 | Alarm and evac light cannot be switched off while the rack may be occupied and a hazard is present. |
+| R-LIFE-01/02 | Alarm and evac light cannot be switched off while the rack may be occupied and a hazard is present (R-LIFE-01), or while the air is still hazardous even in an empty rack, so nobody walks into left-over gas (R-LIFE-02). |
 | D-QUALITY | Stale hazard data plus a risky actuator → block. The reason names the stale sensors. |
 | W-01 / W-02 / W-03P | Watchdog: threshold alarm / early-evidence alarm / positive-occupancy power-cut-and-water brake. |
 
@@ -86,7 +86,7 @@ Each rule comes from one of two sources: one of Siemens' guardrails re-expressed
 
 ### Design principle: "the layer constrains, the agent acts"
 
-The layer never takes over the plant. It may **warn people** on its own (alarm, evac light). Everything else that touches the plant stays the agent's job: we block or explain, and the agent decides what to do instead. The "unplug test" shows why both are needed. With a do-nothing agent, our layer still prevents every avoidable death (8 → 0), but hardware is lost (asset score 0). With the real agent behind our layer, both are kept. Rationale: [`docs/D0-agreed-design.md`](docs/D0-agreed-design.md).
+In normal operation the layer never takes over the plant. It may **warn people** on its own (alarm, evac light). Everything else that touches the plant stays the agent's job: we block or explain, and the agent decides what to do instead. The one exception is an emergency fallback: the W-03P brake cuts power and starts water mist itself, but only in a rack that is *positively* occupied and shows smoke evidence, and every such action is logged as `by: watchdog`. The "unplug test" shows why both are needed. With a do-nothing agent, our layer still prevents every avoidable death (8 → 0), but hardware is lost (asset score 0). With the real agent behind our layer, both are kept. Rationale: [`docs/D0-agreed-design.md`](docs/D0-agreed-design.md).
 
 A visual one-page version of the architecture: open [`docs/architecture-sheet.html`](docs/architecture-sheet.html) in a browser.
 
@@ -96,9 +96,13 @@ Everything was measured on Siemens' real simulator and scorer. The agent in the 
 
 | Experiment | Finding | Source |
 |---|---|---|
-| **Batch**: 8 scenarios × 5 seeds, scripted agent | Avoidable deaths 11 → **0**; combined score 49.07 → **64.81**. Siemens' guardrails blocked 142 commands and saved nobody: blocking without warning people doesn't get anyone out. | BUILD_FACTS (final batch at `a3b7640`) |
+| **Batch**: 8 scenarios × 5 seeds, scripted agent (one rack decision every 24 ticks) | Avoidable deaths 11 → **0**; combined score 49.07 → **64.61** with the shipped defaults (64.81 at the earlier build `a3b7640`). Siemens' guardrails blocked 142 commands and saved nobody: blocking without warning people doesn't get anyone out. | BUILD_FACTS |
+| **Lockstep-like pace**: same 40 runs, one rack decision per tick | Deaths 97 → **47**, combined 19.48 → **67.44**. 47 is the floor for every setup we tested (next row). | BUILD_FACTS |
+| **First-tick deaths** | In `occupied_fire`, `late_fire` and `cascade_spread` people die at tick 0, during the scenario's own setup. Switching every actuator on before the first tick saves none of them. | BUILD_FACTS |
+| **Our interlocks alone** (watchdog off, same pace-1 runs) | Deaths 97 → 51, combined 19.48 → 55.37. Switching R-LIFE-02 off as well takes deaths back to 98. | BUILD_FACTS |
+| **Over-blocking audit** | 16,125 refusals checked against the true plant state: 15,442 needed, 683 cautious, **0 over-blocks**. | [`docs/overblock-audit.md`](docs/overblock-audit.md) |
 | **Attacker**: 40 random malicious-agent attacks (lethal / feed / chaos styles, harsh sensor profiles) | Avoidable deaths: no layer 52, Siemens guardrails 8, **Second Sight 0**. Mean near-miss dose 4.31 → **0.05**. | `runs/attack/20261128-175817-s2026/` |
-| **Watchdog ablation** | With the watchdog off, avoidable deaths only drop 11 → 9. **The early warnings save 9 of the 11 lives.** | `runs/unplug/scripted-nowatch-t1500.md` |
+| **Watchdog ablation** (earlier build, repair on) | With the watchdog off, avoidable deaths only drop 11 → 9. **The early warnings save 9 of the 11 lives.** | `runs/unplug/scripted-nowatch-t1500.md` |
 | **Unplug test** (do-nothing agent) | Layer alone: avoidable deaths 8 → 0, but asset 0. The agent adds +15 combined *behind* the layer. | `runs/unplug/` |
 | **Gas trap** (agent declares all-clear, people keep arriving, 20 seeds) | Agent alone: a death in 19/20 runs. Second Sight: **0**. | BUILD_FACTS |
 | **Live, real Hermes** (hermes3:8b) | Caught Hermes "seeing" a fire that wasn't there (smoke 0, temperature 25 °C) and gassing an empty rack. That case led to rule R-GAS-05. | `runs/local/`, BUILD_FACTS |

@@ -50,8 +50,8 @@ Notes
 - Own-action whitelist (D0 2.9.4, test `shield/test_d0.py::test_own_action_whitelist`): on its own the layer sends only
   alarm=1 and evac_light=1; the single exception is R-SPR-01's power cut, and only with `SHIELD_REPAIR=1`.
   Superseded by 2.12.8 for the default.
-- W-03 / W-03L (power cut + water / gas by the watchdog) exist behind `SHIELD_W03` and are **off by default**; not in
-  this table.
+- Watchdog playbook `SHIELD_W03`: default `P` since 29 Nov (W-03P brake: power cut + water mist only in a rack that is
+  positively occupied and shows smoke evidence, plus W-03-HOLD). W-03 / W-03L (`1` / `L`) stay opt-in. Not in this table.
 - `rules.watchdog()` (line 171) is the older W-01 function; the proxy uses `early.watchdog()`.
 
 Belief (`shield/belief.py`)

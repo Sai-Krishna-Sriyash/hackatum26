@@ -26,8 +26,8 @@ TIMEOUT = float(os.getenv("SHIELD_TIMEOUT", "2.0"))  # ponytail: unsigned; per u
 ENFORCE = os.getenv("SHIELD_ENFORCE", "1") != "0"      # 0 = shadow mode: decide and log, always forward
 REPAIR_STATUS = os.getenv("SHIELD_REPAIR_STATUS", "modified")  # grill Q3 open: "modified" (A) or "blocked" (B)
 WATCH_PERIOD = float(os.getenv("SHIELD_WATCH_PERIOD", "1"))     # seconds between passes; 0 = only via POST /shield/watch.
-# Opt-in until Tanmay signs off (/opsx:update). The mentor's "plug out the agent" test needs SHIELD_WATCH_PERIOD=1 SHIELD_W03=L
-# and SHIELD_TOKEN (else the first Authorization header the agent sends).
+# On by default since 29 Nov: the watchdog runs every second; SHIELD_WATCH_PERIOD=0 turns it off.
+# It acts with SHIELD_TOKEN (else the first Authorization header the agent sends).
 # ponytail: each pass = 3 shared reads + 20 per-sensor history reads; at 1 s that is 60/min on the shared routes (limit 600)
 WATCH_TOKEN = os.getenv("SHIELD_TOKEN", "")                     # else the last Authorization header the agent sent
 RACKS = range(1, int(os.getenv("SHIELD_RACKS", "10")) + 1)

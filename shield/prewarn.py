@@ -1,4 +1,4 @@
-"""W-00 presence warning (EXPERIMENT, opt-in, OFF by default): light the way out as soon as a person is in a rack.
+"""W-00 presence warning (ON by default since 29 Nov, SHIELD_PREWARN=both): light the way out as soon as a person is in a rack.
 
 Why: warnings that start at the first fire sign are too slow. The first sign comes 4-7 ticks after ignition
 (BUILD_FACTS, W-02), a rack takes about 11 ticks to empty with alarm + evac_light (docs/physics.md), and a person
@@ -7,7 +7,7 @@ race with warnings alone is to start before the fire: when someone is positively
 
 It is inside D0 as written: the layer only switches alarm / evac_light ON, never anything on the plant.
 
-What it costs, and why it is not a default: people leave a rack they were working in, and Siemens' arrival lockdown
+What it costs (why it was opt-in until 29 Nov): people leave a rack they were working in, and Siemens' arrival lockdown
 holds ALL new arrivals while any alarm or evac_light is on anywhere, so a standing warning keeps people out of the
 whole room. In the score that is free; in a real data centre it is a policy decision for the operator.
 Measure it first (bench/exp_watchdog.py variants W / W2 / WP, bench policies shield_prewarn*).
